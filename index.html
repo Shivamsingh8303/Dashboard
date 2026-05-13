@@ -1,0 +1,3187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🕉️ ॐ नमः शिवाय — Personal Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --saffron: #FF6B00;
+      --deep-saffron: #E85000;
+      --gold: #FFB800;
+      --pale-gold: #FFD97D;
+      --smoke: rgba(4, 2, 0, 0.88);
+      --smoke-border: rgba(255, 130, 20, 0.10);
+      --smoke-hover: rgba(255, 120, 10, 0.08);
+      --deep-bg: #000000;
+      --text-primary: #fff8ee;
+      --text-secondary: rgba(255, 220, 150, 0.75);
+      --shadow: 0 10px 50px rgba(0, 0, 0, 0.98);
+      --glow: 0 0 20px rgba(255, 70, 0, 0.08);
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      background: var(--deep-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: #000000;
+    }
+
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.06;
+      filter: sepia(0.8) saturate(1.3) hue-rotate(-10deg) brightness(0.85);
+      transition: background-image 1s ease;
+    }
+
+    .bg-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .bg-mandala {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.012) 0%, transparent 60%), radial-gradient(circle at 20% 80%, rgba(255, 184, 0, 0.015) 0%, transparent 40%), radial-gradient(circle at 80% 20%, rgba(255, 107, 0, 0.015) 0%, transparent 40%);
+      animation: mandalaRotate 60s linear infinite;
+    }
+
+    .dark-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: rgba(0, 0, 0, 0.60);
+      pointer-events: none;
+    }
+
+    @keyframes mandalaRotate {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .sacred-om {
+      position: fixed;
+      font-size: 18rem;
+      color: rgba(255, 107, 0, 0.035);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      font-family: 'Cinzel Decorative', serif;
+      pointer-events: none;
+      animation: omFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes omFloat {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.035
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 0.055
+      }
+    }
+
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0
+      }
+
+      10% {
+        opacity: 1
+      }
+
+      90% {
+        opacity: 0.6
+      }
+
+      100% {
+        transform: translateY(-20px) scale(1);
+        opacity: 0
+      }
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: clamp(240px, 22vw, 300px) 1fr clamp(240px, 22vw, 300px);
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass-card {
+      background: rgba(4, 2, 0, 0.88);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 130, 20, 0.10);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.98), 0 0 20px rgba(255, 70, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.04) 0%, transparent 60%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 1), 0 0 30px rgba(255, 100, 0, 0.12);
+      border-color: rgba(255, 150, 40, 0.22);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      grid-column: 1/-1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 5px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .clock-section {
+      text-align: left;
+    }
+
+    #clock {
+      font-size: 3.2rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      font-family: 'Crimson Pro', serif;
+      color: var(--pale-gold);
+      text-shadow: 0 0 20px rgba(255, 184, 0, 0.5);
+    }
+
+    #date {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .divine-greeting {
+      text-align: center;
+    }
+
+    .om-symbol {
+      font-size: 2.5rem;
+      color: var(--saffron);
+      text-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
+      animation: omPulse 3s ease-in-out infinite;
+      display: block;
+      line-height: 1;
+    }
+
+    @keyframes omPulse {
+
+      0%,
+      100% {
+        text-shadow: 0 0 15px rgba(255, 107, 0, 0.7), 0 0 30px rgba(255, 107, 0, 0.3)
+      }
+
+      50% {
+        text-shadow: 0 0 25px rgba(255, 107, 0, 0.9), 0 0 50px rgba(255, 107, 0, 0.5), 0 0 70px rgba(255, 150, 0, 0.2)
+      }
+    }
+
+    .mantra-text {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .header-weather {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .header-weather .temp-big {
+      font-size: 2rem;
+      color: var(--pale-gold);
+      font-family: 'Crimson Pro', serif;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-section {
+      grid-column: 1/-1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: -5px 0;
+    }
+
+    .divine-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    .logo-om {
+      color: #FF6B00;
+      text-shadow: 0 0 15px rgba(255, 107, 0, 0.7);
+    }
+
+    .logo-har {
+      color: #FFB800;
+    }
+
+    .logo-har2 {
+      color: #FFD97D;
+    }
+
+    .logo-maha {
+      color: #FF8C42;
+    }
+
+    .logo-dev {
+      color: #FF6B00;
+      text-shadow: 0 0 15px rgba(255, 107, 0, 0.7);
+    }
+
+    .search-wrapper {
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 16px 60px 16px 55px;
+      border: none;
+      border-radius: 50px;
+      background: rgba(1, 0, 0, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 130, 20, 0.12);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-family: 'Rajdhani', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .search-wrapper input:focus {
+      border-color: rgba(255, 184, 0, 0.5);
+      box-shadow: 0 0 30px rgba(255, 107, 0, 0.2), inset 0 0 20px rgba(255, 107, 0, 0.03);
+    }
+
+    .search-wrapper input::placeholder {
+      color: rgba(255, 220, 150, 0.4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--saffron);
+      font-size: 1rem;
+    }
+
+    .search-engine-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .engine-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--smoke-border);
+      background: rgba(0, 0, 0, 0.55);
+      color: white;
+      cursor: pointer;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .engine-btn.active,
+    .engine-btn:hover {
+      background: var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: rgba(2, 1, 0, 0.99);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 130, 20, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      display: none;
+      z-index: 100;
+    }
+
+    .suggestion-item {
+      padding: 10px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+
+    .suggestion-item:hover {
+      background: var(--smoke-hover);
+      color: var(--text-primary);
+    }
+
+    .suggestion-item i {
+      color: var(--saffron);
+      width: 16px;
+    }
+
+    /* ===== LEFT COLUMN ===== */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .weather-widget {
+      text-align: center;
+    }
+
+    .weather-city-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .weather-city-row input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.80);
+      border: 1px solid rgba(255, 130, 0, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .weather-city-row button {
+      background: var(--saffron);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .weather-city-row button:hover {
+      background: var(--deep-saffron);
+      transform: scale(1.05);
+    }
+
+    .weather-icon-big {
+      font-size: 3.5rem;
+      margin: 8px 0;
+    }
+
+    .temperature {
+      font-size: 2.8rem;
+      font-weight: 300;
+      font-family: 'Crimson Pro', serif;
+      color: var(--pale-gold);
+    }
+
+    .weather-desc {
+      color: var(--text-secondary);
+      text-transform: capitalize;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .weather-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .weather-detail {
+      background: rgba(0, 0, 0, 0.70);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 130, 0, 0.10);
+    }
+
+    .weather-detail i {
+      color: var(--saffron);
+      margin-right: 4px;
+    }
+
+    /* ===== DYNAMIC GALLERY (replaces old shiva-card) ===== */
+    .gallery-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      padding: 0 !important;
+    }
+
+    .gallery-slideshow {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #1a0800;
+      overflow: hidden;
+    }
+
+    .gallery-slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.5s ease;
+      object-position: top center;
+      filter: sepia(0.15) saturate(1.3);
+    }
+
+    .gallery-slideshow img:hover {
+      filter: sepia(0) saturate(1.5);
+    }
+
+    .gallery-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 40px;
+      left: 12px;
+      right: 44px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 184, 0, 0.8);
+      line-height: 1.4;
+    }
+
+    .gallery-count {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      color: var(--gold);
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.65);
+      border: none;
+      color: var(--gold);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 4;
+    }
+
+    .gallery-nav:hover {
+      background: var(--saffron);
+    }
+
+    .gallery-prev {
+      left: 8px;
+    }
+
+    .gallery-next {
+      right: 8px;
+    }
+
+    .gallery-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .gallery-empty i {
+      font-size: 2.5rem;
+      opacity: 0.3;
+      color: var(--saffron);
+    }
+
+    .gallery-empty p {
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* Thumbnail strip */
+    .gallery-thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 8px;
+      background: rgba(0, 0, 0, 0.90);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 107, 0, 0.3) transparent;
+    }
+
+    .gallery-thumbs::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .gallery-thumbs::-webkit-scrollbar-thumb {
+      background: rgba(255, 107, 0, 0.3);
+      border-radius: 2px;
+    }
+
+    .gthumb {
+      position: relative;
+      flex-shrink: 0;
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .gthumb.active {
+      border-color: var(--saffron);
+    }
+
+    .gthumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gthumb-del {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      background: rgba(239, 68, 68, 0.9);
+      border: none;
+      color: white;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      font-size: 8px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .gthumb:hover .gthumb-del {
+      display: flex;
+    }
+
+    .gthumb-add {
+      flex-shrink: 0;
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1.5px dashed rgba(255, 184, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: rgba(255, 184, 0, 0.5);
+      font-size: 16px;
+    }
+
+    .gthumb-add:hover {
+      border-color: var(--saffron);
+      color: var(--saffron);
+      background: rgba(255, 107, 0, 0.08);
+    }
+
+    /* Gallery controls bar */
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px 10px;
+      background: rgba(0, 0, 0, 0.90);
+    }
+
+    .gctr-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--smoke-border);
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.1);
+      color: var(--text-secondary);
+      font-size: 0.68rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .gctr-btn:hover {
+      background: rgba(255, 107, 0, 0.25);
+      border-color: var(--saffron);
+      color: var(--text-primary);
+    }
+
+    .gctr-btn.primary {
+      background: rgba(255, 107, 0, 0.25);
+      border-color: rgba(255, 107, 0, 0.5);
+      color: var(--saffron);
+    }
+
+    .gctr-btn.primary:hover {
+      background: rgba(255, 107, 0, 0.45);
+    }
+
+    .gctr-sep {
+      flex: 1;
+    }
+
+    .auto-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .tog {
+      width: 28px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+      border: 1px solid var(--smoke-border);
+      flex-shrink: 0;
+    }
+
+    .tog.on {
+      background: var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    .tog::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .tog.on::after {
+      transform: translateX(12px);
+    }
+
+    /* ===== GALLERY MODAL ===== */
+    .gmodal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gmodal-overlay.open {
+      display: flex;
+    }
+
+    .gmodal {
+      background: rgba(2, 1, 0, 1.0);
+      border: 1px solid rgba(255, 130, 0, 0.18);
+      border-radius: 22px;
+      padding: 24px;
+      width: min(460px, 92vw);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 107, 0, 0.1);
+      animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalIn {
+      from {
+        transform: scale(0.85) translateY(30px);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1
+      }
+    }
+
+    .gmodal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .gmodal-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .gmodal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--smoke-border);
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .gmodal-close:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: white;
+      border-color: var(--saffron);
+    }
+
+    /* Tabs */
+    .gtabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .gtab {
+      padding: 6px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--smoke-border);
+      background: none;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .gtab.active {
+      background: rgba(255, 107, 0, 0.25);
+      border-color: var(--saffron);
+      color: var(--text-primary);
+    }
+
+    .gtab-pane {
+      display: none;
+    }
+
+    .gtab-pane.active {
+      display: block;
+    }
+
+    /* URL input */
+    .ginput-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ginput {
+      flex: 1;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--smoke-border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ginput:focus {
+      border-color: rgba(255, 184, 0, 0.45);
+    }
+
+    .ginput::placeholder {
+      color: rgba(255, 220, 150, 0.3);
+    }
+
+    .ginput-sm {
+      width: 130px;
+      flex: unset;
+    }
+
+    .gadd-btn {
+      padding: 9px 15px;
+      background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .gadd-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.4);
+    }
+
+    /* File drop */
+    .file-drop-area {
+      border: 2px dashed rgba(255, 184, 0, 0.3);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .file-drop-area:hover,
+    .file-drop-area.dragover {
+      border-color: var(--saffron);
+      background: rgba(255, 107, 0, 0.06);
+      color: var(--text-primary);
+    }
+
+    .file-drop-area i {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+      opacity: 0.4;
+      color: var(--saffron);
+    }
+
+    .file-drop-area small {
+      font-size: 0.72rem;
+      opacity: 0.6;
+      margin-top: 5px;
+      display: block;
+    }
+
+    /* Bulk URL */
+    .gbulk {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--smoke-border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.6;
+    }
+
+    .gbulk::placeholder {
+      color: rgba(255, 220, 150, 0.3);
+    }
+
+    .gbulk:focus {
+      border-color: rgba(255, 184, 0, 0.4);
+    }
+
+    .gbulk-hint {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+
+    /* Gallery manage list */
+    .gmanage-list {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 107, 0, 0.2) transparent;
+    }
+
+    .gmanage-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 130, 20, 0.10);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .gmanage-thumb {
+      width: 40px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .gmanage-cap {
+      flex: 1;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gmanage-del {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .gmanage-del:hover {
+      background: rgba(239, 68, 68, 0.5);
+    }
+
+    .gmanage-drag {
+      color: rgba(255, 184, 0, 0.4);
+      cursor: grab;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .gmodal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .gbtn-sec {
+      padding: 9px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--smoke-border);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gbtn-sec:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    /* ===== CALENDAR ===== */
+    .calendar-widget {}
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .calendar-header h3 {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .calendar-nav {
+      background: none;
+      border: none;
+      color: var(--saffron);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .calendar-nav:hover {
+      background: var(--smoke-hover);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .calendar-day-header {
+      font-size: 0.72rem;
+      color: var(--saffron);
+      padding: 4px;
+      font-weight: 600;
+    }
+
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      color: var(--text-secondary);
+    }
+
+    .calendar-day:hover {
+      background: var(--smoke-hover);
+      color: var(--text-primary);
+    }
+
+    .calendar-day.today {
+      background: var(--saffron);
+      color: white;
+      font-weight: bold;
+      border-radius: 50%;
+    }
+
+    .calendar-day.other-month {
+      opacity: 0.3;
+    }
+
+    /* ===== CENTER COLUMN ===== */
+    .center-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--saffron);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255, 107, 0, 0.4), transparent);
+    }
+
+    /* Launchpad */
+    .launchpad {
+      flex: 1;
+    }
+
+    .launchpad-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .launchpad-search-wrap {
+      flex: 1;
+      min-width: 120px;
+      position: relative;
+    }
+
+    .launchpad-search-wrap input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      background: rgba(0, 0, 0, 0.70);
+      border: 1px solid rgba(255, 130, 20, 0.12);
+      border-radius: 20px;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .launchpad-search-wrap input:focus {
+      border-color: rgba(255, 184, 0, 0.45);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .launchpad-search-wrap input::placeholder {
+      color: rgba(255, 220, 150, 0.35);
+    }
+
+    .launchpad-search-wrap .lp-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--saffron);
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+
+    .add-app-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(255, 107, 0, 0.15);
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      border-radius: 20px;
+      color: var(--saffron);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .add-app-btn:hover {
+      background: rgba(255, 107, 0, 0.3);
+      border-color: var(--saffron);
+      transform: scale(1.04);
+    }
+
+    .drag-mode-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--smoke-border);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .drag-mode-btn:hover {
+      border-color: rgba(255, 184, 0, 0.4);
+      color: var(--text-primary);
+    }
+
+    .drag-mode-btn.active {
+      background: rgba(255, 184, 0, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .launchpad-filter-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+
+    .launchpad-filter-tags::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-tag {
+      padding: 3px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 130, 20, 0.12);
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      white-space: nowrap;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-tag:hover {
+      background: var(--smoke-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-tag.active {
+      background: rgba(255, 107, 0, 0.25);
+      border-color: var(--saffron);
+      color: var(--text-primary);
+    }
+
+    .drag-hint {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255, 100, 0, 0.05);
+      border: 1px dashed rgba(255, 150, 0, 0.20);
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .drag-hint.visible {
+      display: flex;
+    }
+
+    .drag-hint i {
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 14px;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      color: white;
+      position: relative;
+      user-select: none;
+    }
+
+    .app-item:hover {
+      transform: scale(1.18) translateY(-5px);
+    }
+
+    .app-item.drag-over {
+      transform: scale(1.08);
+      opacity: 0.8;
+    }
+
+    .app-item.dragging {
+      opacity: 0.4;
+      transform: scale(0.9);
+      cursor: grabbing;
+    }
+
+    .app-item .pos-badge {
+      display: none;
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      background: var(--saffron);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .app-item .remove-btn {
+      display: none;
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ef4444;
+      color: white;
+      font-size: 0.6rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s;
+    }
+
+    .app-item .remove-btn:hover {
+      transform: scale(1.2);
+    }
+
+    body.drag-mode .app-item .pos-badge {
+      display: flex;
+    }
+
+    body.drag-mode .app-item .remove-btn {
+      display: flex;
+    }
+
+    body.drag-mode .app-item {
+      cursor: grab;
+      animation: wiggle 0.4s ease infinite alternate;
+    }
+
+    body.drag-mode .app-item:nth-child(odd) {
+      animation-delay: 0.1s;
+    }
+
+    body.drag-mode .app-item:nth-child(3n) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes wiggle {
+      0% {
+        transform: rotate(-1.5deg)
+      }
+
+      100% {
+        transform: rotate(1.5deg)
+      }
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .app-item:hover .app-icon::before {
+      left: 100%;
+    }
+
+    .app-name {
+      font-size: 0.68rem;
+      text-align: center;
+      opacity: 0.85;
+      max-width: 75px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .no-apps-msg {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px 0;
+      display: none;
+    }
+
+    /* App icon colors */
+    .youtube {
+      background: linear-gradient(135deg, #ff0000, #cc0000)
+    }
+
+    .gmail {
+      background: linear-gradient(135deg, #ea4335, #c5221f)
+    }
+
+    .drive {
+      background: linear-gradient(135deg, #0f9d58, #0b8043)
+    }
+
+    .docs {
+      background: linear-gradient(135deg, #4285f4, #1a73e8)
+    }
+
+    .sheets {
+      background: linear-gradient(135deg, #0f9d58, #34a853)
+    }
+
+    .calendar-app {
+      background: linear-gradient(135deg, #4285f4, #ea4335)
+    }
+
+    .maps {
+      background: linear-gradient(135deg, #4285f4, #34a853)
+    }
+
+    .whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e)
+    }
+
+    .github {
+      background: linear-gradient(135deg, #333, #24292e)
+    }
+
+    .chatgpt {
+      background: linear-gradient(135deg, #10a37f, #0d8c6d)
+    }
+
+    .gemini {
+      background: linear-gradient(135deg, #8e44ad, #9b59b6)
+    }
+
+    .claude-ai {
+      background: linear-gradient(135deg, #CC785C, #B5533C)
+    }
+
+    .kimi {
+      background: linear-gradient(135deg, #6366f1, #4f46e5)
+    }
+
+    .canva {
+      background: linear-gradient(135deg, #00c4cc, #0099a8)
+    }
+
+    .spotify {
+      background: linear-gradient(135deg, #1db954, #1ed760)
+    }
+
+    .notion {
+      background: linear-gradient(135deg, #2d2d2d, #111)
+    }
+
+    .linkedin {
+      background: linear-gradient(135deg, #0077b5, #005885)
+    }
+
+    .twitter {
+      background: linear-gradient(135deg, #111, #222)
+    }
+
+    .reddit {
+      background: linear-gradient(135deg, #ff4500, #e03d00)
+    }
+
+    .stackoverflow {
+      background: linear-gradient(135deg, #f48024, #d4691a)
+    }
+
+    .medium {
+      background: linear-gradient(135deg, #1a1a1a, #1a8917)
+    }
+
+    .amazon {
+      background: linear-gradient(135deg, #ff9900, #ff6600)
+    }
+
+    .flipkart {
+      background: linear-gradient(135deg, #2874f0, #1a5fd1)
+    }
+
+    .netflix {
+      background: linear-gradient(135deg, #e50914, #b20710)
+    }
+
+    .prime {
+      background: linear-gradient(135deg, #00a8e1, #0077a8)
+    }
+
+    .figma {
+      background: linear-gradient(135deg, #f24e1e, #a259ff)
+    }
+
+    .photos {
+      background: linear-gradient(135deg, #fbbc04, #f57c00)
+    }
+
+    .keep {
+      background: linear-gradient(135deg, #fbbc04, #f57c00)
+    }
+
+    .perplexity {
+      background: linear-gradient(135deg, #1c1c2e, #20b2aa)
+    }
+
+    .duckduckgo {
+      background: linear-gradient(135deg, #de5833, #cc4125)
+    }
+
+    .custom-app {
+      background: linear-gradient(135deg, #6b7280, #4b5563)
+    }
+
+    /* Add App Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: rgba(2, 1, 0, 1.0);
+      border: 1px solid rgba(255, 130, 0, 0.18);
+      border-radius: 24px;
+      padding: 28px;
+      width: min(480px, 90vw);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 107, 0, 0.15);
+      animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--smoke-border);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: white;
+      border-color: var(--saffron);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--saffron);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--smoke-border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: rgba(255, 184, 0, 0.45);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .form-input::placeholder {
+      color: rgba(255, 220, 150, 0.3);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cat-select {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--smoke-border);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cat-select option {
+      background: #111;
+      color: white;
+    }
+
+    .icon-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .icon-preview-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .color-dot:hover,
+    .color-dot.selected {
+      border-color: white;
+      transform: scale(1.2);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 11px;
+      background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.4);
+    }
+
+    .btn-secondary {
+      padding: 11px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--smoke-border);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .preset-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--smoke-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .preset-chip:hover {
+      background: rgba(255, 107, 0, 0.15);
+      border-color: var(--saffron);
+      color: var(--text-primary);
+    }
+
+    /* ===== RIGHT COLUMN ===== */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .shiva-quote-card {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .quote-icon {
+      font-size: 1.8rem;
+      color: var(--saffron);
+      margin-bottom: 10px;
+      opacity: 0.7;
+    }
+
+    .quote-text {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--pale-gold);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .quote-source {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+    }
+
+    .pomodoro-widget {
+      text-align: center;
+    }
+
+    .pomodoro-display {
+      font-family: 'Crimson Pro', serif;
+      font-size: 3rem;
+      color: var(--pale-gold);
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255, 184, 0, 0.4);
+      margin: 10px 0;
+    }
+
+    .pomodoro-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .pomo-btn {
+      padding: 7px 16px;
+      border: 1px solid var(--smoke-border);
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .pomo-btn:hover,
+    .pomo-btn.active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+    }
+
+    .pomo-mode-btns {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pomo-mode {
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--smoke-border);
+      background: none;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .pomo-mode.active {
+      background: rgba(255, 107, 0, 0.3);
+      border-color: var(--saffron);
+      color: var(--text-primary);
+    }
+
+    .pomo-progress {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .pomo-progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--saffron), var(--gold));
+      border-radius: 2px;
+      transition: width 1s linear;
+    }
+
+    .pomo-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      letter-spacing: 2px;
+    }
+
+    .notes-widget {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .notes-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .notes-actions button {
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 130, 20, 0.12);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.8rem;
+    }
+
+    .notes-actions button:hover {
+      background: var(--smoke-hover);
+      color: var(--text-primary);
+      border-color: var(--saffron);
+    }
+
+    #notes-area {
+      flex: 1;
+      background: rgba(8, 4, 0, 0.92);
+      border: 1px solid rgba(255, 130, 0, 0.18);
+      border-radius: 14px;
+      padding: 14px;
+      color: #ffd890;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+      min-height: 160px;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+      caret-color: #FF6B00;
+    }
+
+    #notes-area:focus {
+      border-color: rgba(255, 130, 0, 0.40);
+      box-shadow: inset 0 0 20px rgba(255, 80, 0, 0.04);
+    }
+
+    #notes-area::placeholder {
+      color: rgba(255, 170, 60, 0.38);
+    }
+
+    .save-status {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .spotify-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spotify-header i {
+      color: #1db954;
+      font-size: 1.4rem;
+    }
+
+    .spotify-embed {
+      width: 100%;
+      height: 155px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .spotify-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10, 6, 0, 0.96);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+      border-radius: 20px;
+      padding: 10px 22px;
+      color: var(--gold);
+      font-size: 0.88rem;
+      font-family: 'Rajdhani', sans-serif;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.35s ease;
+      pointer-events: none;
+      letter-spacing: 0.5px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 107, 0, 0.3);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 107, 0, 0.6);
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Fluid font sizes */
+    #clock {
+      font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+    }
+
+    .divine-logo {
+      font-size: clamp(1.2rem, 2.8vw, 2.2rem);
+    }
+
+    .temperature {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+    }
+
+    .pomodoro-display {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    /* Ensure full width always used */
+    html,
+    body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Right column always visible — key fix */
+    .container {
+      width: 100%;
+    }
+
+    .right-column {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .left-column {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .center-column {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Compact at 1400px — all 3 cols still visible */
+    @media(max-width:1400px) {
+      .container {
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .app-icon {
+        width: 50px;
+        height: 50px;
+      }
+
+      .apps-grid {
+        gap: 12px;
+      }
+
+      .pomodoro-display {
+        font-size: 2.6rem;
+      }
+
+      .spotify-embed {
+        height: 130px;
+      }
+    }
+
+    /* 1280px — tighten sidebars */
+    @media(max-width:1280px) {
+      .container {
+        grid-template-columns: clamp(220px, 20vw, 270px) 1fr clamp(220px, 20vw, 270px);
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .glass-card {
+        padding: 16px;
+      }
+
+      .app-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+        gap: 10px;
+      }
+
+      .pomodoro-display {
+        font-size: 2.4rem;
+        letter-spacing: 3px;
+      }
+
+      #clock {
+        font-size: 2.6rem;
+      }
+
+      .divine-logo {
+        font-size: 1.7rem;
+      }
+    }
+
+    /* 1100px — 2 cols, right goes below */
+    @media(max-width:1100px) {
+      .container {
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: auto auto auto auto;
+      }
+
+      .header,
+      .search-section {
+        grid-column: 1/-1;
+      }
+
+      .right-column {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .right-column .glass-card {
+        margin: 0;
+      }
+
+      .notes-widget {
+        grid-column: 1/-1;
+      }
+
+      #notes-area {
+        min-height: 120px;
+      }
+    }
+
+    /* 900px — single column starts */
+    @media(max-width:900px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .divine-greeting {
+        flex: 1;
+        text-align: center;
+      }
+
+      .right-column {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .notes-widget {
+        grid-column: 1/-1;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+      }
+    }
+
+    @media(max-width:768px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      #clock {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+
+      .divine-logo {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+      }
+
+      .right-column {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .notes-widget {
+        grid-column: 1/-1;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      .app-icon {
+        width: 48px;
+        height: 48px;
+      }
+
+      .launchpad-top-bar {
+        flex-wrap: wrap;
+      }
+
+      .launchpad-search-wrap {
+        min-width: 100%;
+        order: -1;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .ginput-row {
+        flex-wrap: wrap;
+      }
+
+      .ginput-sm {
+        width: 100%;
+      }
+
+      .spotify-embed {
+        height: 155px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .container {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      #clock {
+        font-size: 1.9rem;
+      }
+
+      .divine-logo {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+
+      .apps-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .app-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        font-size: 1.3rem;
+      }
+
+      .app-name {
+        font-size: 0.6rem;
+      }
+
+      .header-weather .temp-big {
+        font-size: 1.4rem;
+      }
+
+      .glass-card {
+        padding: 12px;
+        border-radius: 15px;
+      }
+
+      .gallery-thumbs {
+        padding: 7px;
+      }
+
+      .gthumb {
+        width: 38px;
+        height: 28px;
+      }
+
+      .right-column {
+        grid-template-columns: 1fr;
+      }
+
+      .pomodoro-display {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-image" id="bg-image"></div>
+  <div class="bg-mandala"></div>
+  <div class="sacred-om">ॐ</div>
+  <div id="particles-container"></div>
+  <div class="dark-overlay"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== GALLERY MODAL ===== -->
+  <div class="gmodal-overlay" id="gmodal-overlay" onclick="handleGModalClick(event)">
+    <div class="gmodal">
+      <div class="gmodal-title">✦ Divine Gallery</div>
+      <div class="gmodal-sub">Add images by URL, upload files, or paste multiple links</div>
+      <button class="gmodal-close" onclick="closeGModal()"><i class="fas fa-times"></i></button>
+      <div class="gtabs">
+        <button class="gtab active" onclick="switchGTab('url',this)"><i class="fas fa-link"></i> URL</button>
+        <button class="gtab" onclick="switchGTab('upload',this)"><i class="fas fa-upload"></i> Upload</button>
+        <button class="gtab" onclick="switchGTab('bulk',this)"><i class="fas fa-list"></i> Bulk</button>
+        <button class="gtab" onclick="switchGTab('manage',this)"><i class="fas fa-sliders"></i> Manage</button>
+      </div>
+
+      <!-- URL TAB -->
+      <div class="gtab-pane active" id="gtab-url">
+        <div class="ginput-row">
+          <input class="ginput" type="text" id="g-url-input" placeholder="https://example.com/image.jpg">
+          <input class="ginput ginput-sm" type="text" id="g-cap-input" placeholder="Caption (optional)">
+          <button class="gadd-btn" onclick="addGalleryByUrl()"><i class="fas fa-plus"></i> Add</button>
+        </div>
+      </div>
+
+      <!-- UPLOAD TAB -->
+      <div class="gtab-pane" id="gtab-upload">
+        <div class="file-drop-area" id="g-file-drop" onclick="document.getElementById('g-file-input').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span>Click to choose images or drag &amp; drop here</span>
+          <small>JPG · PNG · WebP · GIF · Multiple files supported</small>
+        </div>
+        <input type="file" id="g-file-input" accept="image/*" multiple style="display:none"
+          onchange="handleGalleryFiles(event)">
+      </div>
+
+      <!-- BULK URL TAB -->
+      <div class="gtab-pane" id="gtab-bulk">
+        <p class="gbulk-hint">Paste one URL per line. Optionally add a caption after a space or tab.</p>
+        <textarea class="gbulk" id="g-bulk-input"
+          placeholder="https://example.com/shiva1.jpg  Kedarnath&#10;https://example.com/shiva2.jpg  Somnath&#10;https://example.com/shiva3.jpg"></textarea>
+        <div class="gmodal-actions">
+          <button class="gbtn-sec" onclick="closeGModal()">Cancel</button>
+          <button class="gadd-btn" onclick="addGalleryBulk()" style="flex:1"><i class="fas fa-plus"></i> Add All
+            URLs</button>
+        </div>
+      </div>
+
+      <!-- MANAGE TAB -->
+      <div class="gtab-pane" id="gtab-manage">
+        <div class="gmanage-list" id="gmanage-list"></div>
+        <div class="gmodal-actions">
+          <button class="gbtn-sec"
+            onclick="if(confirm('Clear all images?')){galleryImages=[];galleryCurrent=0;saveGallery();renderGallery();renderManageList();showToast('Gallery cleared');}">🗑
+            Clear All</button>
+          <button class="gadd-btn" onclick="addDefaultGallery()">✦ Load Defaults</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADD APP MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <div class="modal-title">✦ Add App to Launchpad</div>
+      <div class="modal-subtitle">Enter details or pick a quick preset below</div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div class="preset-label">Quick Presets</div>
+      <div class="presets-row" id="presets-row"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">App Name</label>
+          <input type="text" class="form-input" id="add-name" placeholder="e.g. Discord">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="cat-select" id="add-cat">
+            <option value="other">Other</option>
+            <option value="google">Google</option>
+            <option value="ai">AI</option>
+            <option value="social">Social</option>
+            <option value="dev">Dev</option>
+            <option value="media">Media</option>
+            <option value="design">Design</option>
+            <option value="shop">Shop</option>
+            <option value="work">Work</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL</label>
+        <input type="text" class="form-input" id="add-url" placeholder="https://example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Icon (Emoji or Font Awesome class)</label>
+        <input type="text" class="form-input" id="add-icon" placeholder="💬  or  fab fa-discord">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Icon Color &amp; Preview</label>
+        <div class="icon-preview-row">
+          <div class="icon-preview-box" id="icon-preview-box">?</div>
+          <div class="color-options" id="color-options"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="addCustomApp()">✦ Add to Launchpad</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header fade-in">
+      <div class="clock-section">
+        <div id="clock">00:00:00</div>
+        <div id="date">Loading...</div>
+      </div>
+      <div class="divine-greeting">
+        <span class="om-symbol">ॐ</span>
+        <div class="mantra-text">नमः शिवाय</div>
+      </div>
+      <div class="header-weather">
+        <div class="temp-big" id="header-temp">--°</div>
+        <div id="header-city">Loading...</div>
+        <div id="header-weather-desc" style="font-size:0.78rem;margin-top:2px;"></div>
+      </div>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-section fade-in">
+      <div class="divine-logo">
+        <span class="logo-om">ॐ</span><span class="logo-har"> हर</span><span class="logo-har2"> हर</span><span
+          class="logo-maha"> महा</span><span class="logo-dev">देव</span><span> 📿</span>
+      </div>
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search or type a URL..." autocomplete="off">
+        <div class="search-engine-toggle">
+          <button class="engine-btn active" id="btn-google" title="Google" onclick="setEngine('google')">G</button>
+          <button class="engine-btn" id="btn-bing" title="Bing" onclick="setEngine('bing')">B</button>
+          <button class="engine-btn" id="btn-ddg" title="DuckDuckGo" onclick="setEngine('ddg')">🦆</button>
+        </div>
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+    </div>
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+      <!-- Weather -->
+      <div class="glass-card weather-widget fade-in">
+        <div class="weather-city-row">
+          <i class="fas fa-location-dot" style="color:var(--saffron)"></i>
+          <input type="text" id="city-input" placeholder="City" value="Surat">
+          <button onclick="updateWeather()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="weather-icon-big" id="weather-icon"><i class="fas fa-cloud-sun" style="color:#fbbf24"></i></div>
+        <div class="temperature" id="temperature">--°C</div>
+        <div class="weather-desc" id="weather-desc">Loading...</div>
+        <div class="weather-details">
+          <div class="weather-detail"><i class="fas fa-droplet"></i><span id="humidity">--%</span></div>
+          <div class="weather-detail"><i class="fas fa-wind"></i><span id="wind">-- km/h</span></div>
+          <div class="weather-detail"><i class="fas fa-eye"></i><span id="visibility">-- km</span></div>
+          <div class="weather-detail"><i class="fas fa-temperature-half"></i><span id="feels-like">--°C</span></div>
+        </div>
+      </div>
+
+      <!-- ===== DYNAMIC GALLERY CARD ===== -->
+      <div class="glass-card gallery-card fade-in" id="gallery-card">
+        <!-- Slideshow -->
+        <div class="gallery-slideshow" id="gallery-slideshow">
+          <div class="gallery-empty" id="gallery-empty">
+            <i class="fas fa-images"></i>
+            <p>Add images below</p>
+          </div>
+          <img id="gallery-img" src="" alt="Gallery" style="display:none;opacity:0;">
+          <div class="gallery-slide-overlay"></div>
+          <div class="gallery-caption" id="gallery-caption"></div>
+          <div class="gallery-count" id="gallery-count" style="display:none"></div>
+          <button class="gallery-nav gallery-prev" id="gallery-prev" onclick="galleryPrev()"
+            style="display:none">❮</button>
+          <button class="gallery-nav gallery-next" id="gallery-next" onclick="galleryNext()"
+            style="display:none">❯</button>
+        </div>
+
+        <!-- Thumbnail strip -->
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <div class="gthumb-add" id="gthumb-add-btn" onclick="openGModal('url')" title="Add image">+</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="gallery-controls">
+          <button class="gctr-btn primary" onclick="openGModal('url')"><i class="fas fa-plus"></i> Add</button>
+          <button class="gctr-btn" onclick="openGModal('manage')"><i class="fas fa-sliders"></i> Manage</button>
+          <button class="gctr-btn" onclick="shuffleGallery()"><i class="fas fa-shuffle"></i> Shuffle</button>
+          <div class="gctr-sep"></div>
+          <div class="auto-toggle-wrap">
+            <div class="tog" id="auto-tog" onclick="toggleGalleryAuto()"></div>
+            Auto
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="glass-card calendar-widget fade-in">
+        <div class="calendar-header">
+          <button class="calendar-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+          <h3 id="calendar-month">Month Year</h3>
+          <button class="calendar-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN -->
+    <div class="center-column">
+      <div class="glass-card launchpad fade-in">
+        <div class="section-title"><i class="fas fa-th" style="color:var(--saffron)"></i> Launchpad</div>
+        <div class="launchpad-top-bar">
+          <div class="launchpad-search-wrap">
+            <i class="fas fa-search lp-search-icon"></i>
+            <input type="text" id="lp-search" placeholder="Search apps..." autocomplete="off" oninput="filterApps()">
+          </div>
+          <button class="drag-mode-btn" id="drag-mode-btn" onclick="toggleDragMode()"><i
+              class="fas fa-arrows-up-down-left-right"></i> Reorder</button>
+          <button class="add-app-btn" onclick="openModal()"><i class="fas fa-plus"></i> Add App</button>
+        </div>
+        <div class="drag-hint" id="drag-hint">
+          <i class="fas fa-grip-dots"></i> Drag to reorder • ✕ to remove • <span
+            style="color:var(--saffron);cursor:pointer" onclick="toggleDragMode()">Done</span>
+        </div>
+        <div class="launchpad-filter-tags" id="lp-filter-tags"></div>
+        <div class="apps-grid" id="apps-grid"></div>
+        <div class="no-apps-msg" id="no-apps-msg">No apps found 🔍</div>
+      </div>
+      <div class="glass-card shiva-quote-card fade-in" id="quote-card">
+        <div class="quote-icon">🔱</div>
+        <div class="quote-text" id="quote-text">Loading divine wisdom...</div>
+        <div class="quote-source" id="quote-source">— MAHADEV</div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+      <div class="glass-card pomodoro-widget fade-in">
+        <div class="section-title"><i class="fas fa-fire" style="color:var(--saffron)"></i> Focus Timer</div>
+        <div class="pomo-mode-btns">
+          <button class="pomo-mode active" onclick="setPomoMode(25,'FOCUS',event)">🧘 Focus</button>
+          <button class="pomo-mode" onclick="setPomoMode(5,'SHORT BREAK',event)">☕ Short</button>
+          <button class="pomo-mode" onclick="setPomoMode(15,'LONG BREAK',event)">🌸 Long</button>
+        </div>
+        <div class="pomodoro-display" id="pomo-display">25:00</div>
+        <div class="pomodoro-controls">
+          <button class="pomo-btn" onclick="togglePomo()"><i class="fas fa-play" id="pomo-play-icon"></i> <span
+              id="pomo-btn-text">Start</span></button>
+          <button class="pomo-btn" onclick="resetPomo()"><i class="fas fa-rotate-left"></i></button>
+        </div>
+        <div class="pomo-progress">
+          <div class="pomo-progress-bar" id="pomo-bar" style="width:100%"></div>
+        </div>
+        <div class="pomo-label" id="pomo-label">READY TO FOCUS</div>
+      </div>
+      <div class="glass-card notes-widget fade-in">
+        <div class="notes-header">
+          <div class="section-title" style="margin:0"><i class="fas fa-feather-pointed"
+              style="color:var(--saffron)"></i> Quick Notes</div>
+          <div class="notes-actions">
+            <button onclick="clearNotes()" title="Clear"><i class="fas fa-trash"></i></button>
+            <button onclick="downloadNotes()" title="Download"><i class="fas fa-download"></i></button>
+          </div>
+        </div>
+        <textarea id="notes-area" placeholder="ॐ Type your thoughts here..."></textarea>
+        <div class="save-status" id="save-status">✓ Saved</div>
+      </div>
+      <div class="glass-card spotify-widget fade-in">
+        <div class="spotify-header"><i class="fab fa-spotify"></i>
+          <div class="section-title" style="margin:0">Spotify</div>
+        </div>
+        <div class="spotify-embed"><iframe
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
+            allowfullscreen allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture"
+            loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== PARTICLES =====
+    (function () { const c = document.getElementById('particles-container'); for (let i = 0; i < 20; i++) { const p = document.createElement('div'); p.className = 'particle'; const s = Math.random() * 4 + 1, cols = ['rgba(255,107,0,0.6)', 'rgba(255,184,0,0.6)', 'rgba(255,220,150,0.4)']; p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * 3)]};animation-duration:${Math.random() * 15 + 10}s;animation-delay:${Math.random() * 10}s;`; c.appendChild(p); } })();
+
+    // ===== CLOCK =====
+    function updateClock() { const n = new Date(); document.getElementById('clock').textContent = n.toLocaleTimeString('en-US', { hour12: false }); document.getElementById('date').textContent = n.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); }
+    setInterval(updateClock, 1000); updateClock();
+
+    // ===== TOAST =====
+    let toastTimer;
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500); }
+
+    // ===== GALLERY =====
+    const GALLERY_DEFAULTS = [
+      { url: 'https://images.unsplash.com/photo-1609920658906-8223bd289001?w=700&q=80', caption: '🕉️ हर हर महादेव — Har Har Mahadev' },
+      { url: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=700&q=80', caption: '⛰️ शिव — The Infinite Consciousness' },
+      { url: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700&q=80', caption: '🔱 महादेव — Lord of All Lords' },
+      { url: 'https://images.unsplash.com/photo-1561361058-c24cecae35ca?w=700&q=80', caption: '📿 ॐ नमः शिवाय — The Sacred Mantra' },
+    ];
+
+    let galleryImages = JSON.parse(localStorage.getItem('shiva_gallery_v2') || 'null') || [];
+    let galleryCurrent = 0;
+    let galleryAutoOn = false;
+    let galleryAutoTimer = null;
+    let galleryDragSrc = null;
+
+    function saveGallery() { localStorage.setItem('shiva_gallery_v2', JSON.stringify(galleryImages)); }
+
+    function renderGallery() {
+      const img = document.getElementById('gallery-img');
+      const empty = document.getElementById('gallery-empty');
+      const cap = document.getElementById('gallery-caption');
+      const cnt = document.getElementById('gallery-count');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+
+      if (!galleryImages.length) {
+        img.style.display = 'none'; empty.style.display = 'flex';
+        cap.textContent = ''; cnt.style.display = 'none';
+        prev.style.display = 'none'; next.style.display = 'none';
+        document.getElementById('bg-image').style.backgroundImage = '';
+        renderGalleryThumbs(); return;
+      }
+      if (galleryCurrent >= galleryImages.length) galleryCurrent = 0;
+      empty.style.display = 'none'; img.style.display = 'block';
+      img.style.opacity = '0';
+      const d = galleryImages[galleryCurrent];
+      img.onerror = () => { img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect fill="%231a0800" width="100" height="80"/><text y="50%" x="50%" dominant-baseline="middle" text-anchor="middle" fill="%23ff6b00" font-size="12">Image Error</text></svg>'; };
+      img.src = d.url;
+      img.onload = () => { img.style.transition = 'opacity 0.5s ease'; img.style.opacity = '1'; };
+      cap.innerHTML = d.caption || '';
+      cnt.textContent = (galleryCurrent + 1) + ' / ' + galleryImages.length;
+      cnt.style.display = 'block';
+      prev.style.display = galleryImages.length > 1 ? 'flex' : 'none';
+      next.style.display = galleryImages.length > 1 ? 'flex' : 'none';
+      document.getElementById('bg-image').style.backgroundImage = `url(${d.url})`;
+      renderGalleryThumbs();
+    }
+
+    function renderGalleryThumbs() {
+      const strip = document.getElementById('gallery-thumbs');
+      const addBtn = document.getElementById('gthumb-add-btn');
+      strip.innerHTML = '';
+      galleryImages.forEach((im, i) => {
+        const t = document.createElement('div');
+        t.className = 'gthumb' + (i === galleryCurrent ? ' active' : '');
+        t.dataset.idx = i;
+        const img2 = document.createElement('img'); img2.src = im.url; img2.alt = '';
+        img2.onerror = () => { img2.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36"><rect fill="%231a0800" width="48" height="36"/></svg>'; };
+        const del = document.createElement('button'); del.className = 'gthumb-del'; del.innerHTML = '×'; del.title = 'Remove';
+        del.onclick = (e) => { e.stopPropagation(); galleryImages.splice(i, 1); if (galleryCurrent >= galleryImages.length) galleryCurrent = Math.max(0, galleryImages.length - 1); saveGallery(); renderGallery(); showToast('✓ Image removed'); };
+        t.appendChild(img2); t.appendChild(del);
+        t.onclick = (e) => { if (!e.target.classList.contains('gthumb-del')) { galleryCurrent = i; renderGallery(); } };
+        // drag reorder
+        t.draggable = true;
+        t.addEventListener('dragstart', e => { galleryDragSrc = i; t.style.opacity = '0.4'; e.dataTransfer.effectAllowed = 'move'; });
+        t.addEventListener('dragend', () => { t.style.opacity = '1'; });
+        t.addEventListener('dragover', e => { e.preventDefault(); t.style.outline = '2px solid #FF6B00'; });
+        t.addEventListener('dragleave', () => t.style.outline = 'none');
+        t.addEventListener('drop', e => {
+          e.preventDefault(); t.style.outline = 'none';
+          if (galleryDragSrc === null || galleryDragSrc === i) return;
+          const moved = galleryImages.splice(galleryDragSrc, 1)[0];
+          galleryImages.splice(i, 0, moved);
+          galleryCurrent = i; saveGallery(); renderGallery(); showToast('✓ Reordered');
+        });
+        strip.appendChild(t);
+      });
+      strip.appendChild(addBtn);
+    }
+
+    function galleryPrev() { galleryCurrent = (galleryCurrent - 1 + galleryImages.length) % galleryImages.length; renderGallery(); }
+    function galleryNext() { galleryCurrent = (galleryCurrent + 1) % galleryImages.length; renderGallery(); }
+
+    function addGalleryImage(url, caption) {
+      if (!url) return;
+      if (!url.startsWith('http') && !url.startsWith('data:')) url = 'https://' + url;
+      galleryImages.push({ url, caption: caption || '' });
+      galleryCurrent = galleryImages.length - 1;
+      saveGallery(); renderGallery(); showToast('✓ Image added');
+    }
+
+    function addDefaultGallery() {
+      GALLERY_DEFAULTS.forEach(d => { if (!galleryImages.find(g => g.url === d.url)) galleryImages.push(d); });
+      galleryCurrent = 0; saveGallery(); renderGallery(); showToast('✓ Default images loaded'); renderManageList();
+    }
+
+    function shuffleGallery() {
+      if (galleryImages.length < 2) { showToast('Need at least 2 images'); return; }
+      for (let i = galleryImages.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[galleryImages[i], galleryImages[j]] = [galleryImages[j], galleryImages[i]]; }
+      galleryCurrent = 0; saveGallery(); renderGallery(); showToast('🔀 Shuffled!');
+    }
+
+    function toggleGalleryAuto() {
+      galleryAutoOn = !galleryAutoOn;
+      document.getElementById('auto-tog').classList.toggle('on', galleryAutoOn);
+      if (galleryAutoOn) { galleryAutoTimer = setInterval(() => { if (galleryImages.length > 1) { galleryCurrent = (galleryCurrent + 1) % galleryImages.length; renderGallery(); } }, 6000); showToast('▶ Auto-slide ON'); }
+      else { clearInterval(galleryAutoTimer); showToast('⏸ Auto-slide OFF'); }
+    }
+
+    // Gallery Modal
+    function openGModal(tab) {
+      document.getElementById('gmodal-overlay').classList.add('open');
+      if (tab) { const btn = document.querySelector(`.gtab:nth-child(${['url', 'upload', 'bulk', 'manage'].indexOf(tab) + 1})`); if (btn) switchGTab(tab, btn); }
+      renderManageList();
+    }
+    function closeGModal() { document.getElementById('gmodal-overlay').classList.remove('open'); }
+    function handleGModalClick(e) { if (e.target === document.getElementById('gmodal-overlay')) closeGModal(); }
+    function switchGTab(id, btn) {
+      document.querySelectorAll('.gtab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.gtab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('gtab-' + id).classList.add('active');
+      if (id === 'manage') renderManageList();
+    }
+
+    function addGalleryByUrl() {
+      const url = document.getElementById('g-url-input').value.trim();
+      const cap = document.getElementById('g-cap-input').value.trim();
+      if (!url) { document.getElementById('g-url-input').focus(); showToast('⚠ Enter an image URL'); return; }
+      addGalleryImage(url, cap);
+      document.getElementById('g-url-input').value = '';
+      document.getElementById('g-cap-input').value = '';
+    }
+
+    function addGalleryBulk() {
+      const lines = document.getElementById('g-bulk-input').value.trim().split('\n').filter(l => l.trim());
+      let added = 0;
+      lines.forEach(line => {
+        const parts = line.trim().split(/\t|  +/);
+        const url = parts[0].trim(); const cap = (parts[1] || '').trim();
+        if (url && (url.startsWith('http') || url.startsWith('data:'))) { addGalleryImage(url, cap); added++; }
+      });
+      if (added) { document.getElementById('g-bulk-input').value = ''; showToast(`✓ Added ${added} image${added > 1 ? 's' : ''}`); }
+      else showToast('⚠ No valid URLs found');
+    }
+
+    function handleGalleryFiles(e) {
+      Array.from(e.target.files).forEach(f => {
+        if (!f.type.startsWith('image/')) return;
+        const r = new FileReader(); r.onload = ev => addGalleryImage(ev.target.result, f.name.replace(/\.[^.]+$/, '')); r.readAsDataURL(f);
+      });
+      e.target.value = '';
+    }
+
+    // File drop on file-drop-area
+    document.addEventListener('DOMContentLoaded', () => {
+      const fd = document.getElementById('g-file-drop');
+      fd.addEventListener('dragover', e => { e.preventDefault(); fd.classList.add('dragover'); });
+      fd.addEventListener('dragleave', () => fd.classList.remove('dragover'));
+      fd.addEventListener('drop', e => {
+        e.preventDefault(); fd.classList.remove('dragover');
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+        files.forEach(f => { const r = new FileReader(); r.onload = ev => addGalleryImage(ev.target.result, f.name.replace(/\.[^.]+$/, '')); r.readAsDataURL(f); });
+      });
+      // Drop on thumb strip + zone
+      const strip = document.getElementById('gallery-thumbs');
+      strip.addEventListener('dragover', e => e.preventDefault());
+      strip.addEventListener('drop', e => {
+        e.preventDefault();
+        const files = Array.from(e.dataTransfer.files || []).filter(f => f.type.startsWith('image/'));
+        if (files.length) { files.forEach(f => { const r = new FileReader(); r.onload = ev => addGalleryImage(ev.target.result, f.name.replace(/\.[^.]+$/, '')); r.readAsDataURL(f); }); }
+        else { const url = e.dataTransfer.getData('text/plain'); if (url && url.startsWith('http')) addGalleryImage(url, ''); }
+      });
+    });
+
+    function renderManageList() {
+      const list = document.getElementById('gmanage-list');
+      list.innerHTML = '';
+      if (!galleryImages.length) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);font-size:0.82rem;padding:16px">No images yet</div>'; return; }
+      galleryImages.forEach((im, i) => {
+        const row = document.createElement('div'); row.className = 'gmanage-item'; row.draggable = true;
+        row.dataset.idx = i;
+        const img3 = document.createElement('img'); img3.className = 'gmanage-thumb'; img3.src = im.url; img3.onerror = () => { img3.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect fill="%231a0800" width="40" height="30"/></svg>'; };
+        const cap = document.createElement('span'); cap.className = 'gmanage-cap'; cap.textContent = im.caption || im.url.split('/').pop() || 'Image ' + (i + 1);
+        const drag = document.createElement('span'); drag.className = 'gmanage-drag'; drag.innerHTML = '⠿'; drag.title = 'Drag to reorder';
+        const del = document.createElement('button'); del.className = 'gmanage-del'; del.innerHTML = '×'; del.title = 'Remove';
+        del.onclick = () => { galleryImages.splice(i, 1); if (galleryCurrent >= galleryImages.length) galleryCurrent = Math.max(0, galleryImages.length - 1); saveGallery(); renderGallery(); renderManageList(); showToast('✓ Removed'); };
+        row.appendChild(drag); row.appendChild(img3); row.appendChild(cap); row.appendChild(del);
+        row.addEventListener('dragstart', e => { galleryDragSrc = i; row.style.opacity = '0.4'; e.dataTransfer.effectAllowed = 'move'; });
+        row.addEventListener('dragend', () => { row.style.opacity = '1'; });
+        row.addEventListener('dragover', e => { e.preventDefault(); row.style.background = 'rgba(255,107,0,0.1)'; });
+        row.addEventListener('dragleave', () => row.style.background = '');
+        row.addEventListener('drop', e => {
+          e.preventDefault(); row.style.background = '';
+          if (galleryDragSrc === null || galleryDragSrc === i) return;
+          const moved = galleryImages.splice(galleryDragSrc, 1)[0]; galleryImages.splice(i, 0, moved);
+          galleryCurrent = i; saveGallery(); renderGallery(); renderManageList(); showToast('✓ Reordered');
+        });
+        list.appendChild(row);
+      });
+    }
+
+    // Keyboard gallery nav
+    document.addEventListener('keydown', e => {
+      const active = document.activeElement;
+      const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+      if (!isInput) { if (e.key === 'ArrowLeft') galleryPrev(); if (e.key === 'ArrowRight') galleryNext(); }
+    });
+
+    // Init gallery
+    if (!galleryImages.length) addDefaultGallery();
+    else renderGallery();
+
+    // ===== WEATHER =====
+    async function updateWeather() {
+      const city = document.getElementById('city-input').value || 'Surat';
+      try {
+        const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`), gd = await geo.json();
+        if (!gd.results?.length) throw new Error('City not found');
+        const { latitude, longitude, name } = gd.results[0];
+        const wr = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&hourly=relativehumidity_2m,apparent_temperature,visibility`), wd = await wr.json();
+        const c = wd.current_weather, hr = wd.hourly;
+        document.getElementById('temperature').textContent = `${Math.round(c.temperature)}°C`;
+        document.getElementById('weather-desc').textContent = getWeatherDesc(c.weathercode);
+        document.getElementById('weather-icon').innerHTML = getWeatherIcon(c.weathercode);
+        document.getElementById('wind').textContent = `${c.windspeed} km/h`;
+        document.getElementById('humidity').textContent = `${hr.relativehumidity_2m?.[0] ?? '--'}%`;
+        document.getElementById('feels-like').textContent = `${Math.round(hr.apparent_temperature?.[0] ?? c.temperature)}°C`;
+        document.getElementById('visibility').textContent = `${Math.round((hr.visibility?.[0] ?? 10000) / 1000)} km`;
+        document.getElementById('header-temp').textContent = `${Math.round(c.temperature)}°`;
+        document.getElementById('header-city').textContent = name;
+        document.getElementById('header-weather-desc').textContent = getWeatherDesc(c.weathercode);
+      } catch (e) { document.getElementById('weather-desc').textContent = 'City not found'; }
+    }
+    function getWeatherDesc(code) { const c = { 0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Foggy', 51: 'Light drizzle', 61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain', 95: 'Thunderstorm' }; return c[code] || 'Unknown'; }
+    function getWeatherIcon(code) { if (code === 0) return '<i class="fas fa-sun" style="color:#fbbf24;font-size:3.5rem"></i>'; if (code <= 2) return '<i class="fas fa-cloud-sun" style="color:#fbbf24;font-size:3.5rem"></i>'; if (code === 3) return '<i class="fas fa-cloud" style="color:#9ca3af;font-size:3.5rem"></i>'; if (code <= 67) return '<i class="fas fa-cloud-rain" style="color:#60a5fa;font-size:3.5rem"></i>'; return '<i class="fas fa-bolt" style="color:#fbbf24;font-size:3.5rem"></i>'; }
+    updateWeather();
+
+    // ===== QUOTES =====
+    const quotes = [
+      { text: 'I am the beginning, the middle and the end of creation.', source: '— Lord Shiva, Bhagavad Gita' },
+      { text: 'Without Shakti, Shiva is Shava. The divine feminine is the source of all power.', source: '— Shakta Philosophy' },
+      { text: 'ॐ नमः शिवाय — This five-syllable mantra is the key to liberation.', source: '— Shiva Purana' },
+      { text: 'Be like Shiva — still at the center of all storms, serene in all chaos.', source: '— Yogic Wisdom' },
+      { text: 'Har Har Mahadev — Every particle of this universe is Shiva.', source: '— Shaiva Philosophy' },
+      { text: 'Shiva is not a God in a temple. Shiva is the consciousness that permeates everything.', source: '— Shaivite Tradition' },
+      { text: 'The one who destroys ego is the real Mahakaal. Conquer yourself.', source: '— Tantric Wisdom' },
+    ];
+    let quoteIdx = 0;
+    document.getElementById('quote-text').textContent = quotes[0].text;
+    document.getElementById('quote-source').textContent = quotes[0].source;
+    function updateQuote() {
+      const el = document.getElementById('quote-text'), src = document.getElementById('quote-source');
+      el.style.opacity = 0; setTimeout(() => { quoteIdx = (quoteIdx + 1) % quotes.length; el.textContent = quotes[quoteIdx].text; src.textContent = quotes[quoteIdx].source; el.style.transition = 'opacity 0.5s ease'; el.style.opacity = 1; }, 300);
+    }
+    setInterval(updateQuote, 15000);
+    document.getElementById('quote-card').onclick = updateQuote;
+
+    // ===== CALENDAR =====
+    let displayDate = new Date();
+    function generateCalendar() {
+      const yr = displayDate.getFullYear(), mo = displayDate.getMonth();
+      document.getElementById('calendar-month').textContent = displayDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(yr, mo, 1).getDay(), daysInMonth = new Date(yr, mo + 1, 0).getDate(), prevDays = new Date(yr, mo, 0).getDate();
+      const grid = document.getElementById('calendar-grid'); grid.innerHTML = '';
+      ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(d => { const div = document.createElement('div'); div.className = 'calendar-day-header'; div.textContent = d; grid.appendChild(div); });
+      for (let i = firstDay - 1; i >= 0; i--) { const div = document.createElement('div'); div.className = 'calendar-day other-month'; div.textContent = prevDays - i; grid.appendChild(div); }
+      const today = new Date();
+      for (let i = 1; i <= daysInMonth; i++) { const div = document.createElement('div'); div.className = 'calendar-day'; div.textContent = i; if (yr === today.getFullYear() && mo === today.getMonth() && i === today.getDate()) div.classList.add('today'); div.onclick = () => window.open(`https://calendar.google.com/calendar/u/0/r/day/${yr}${String(mo + 1).padStart(2, '0')}${String(i).padStart(2, '0')}`, '_blank'); grid.appendChild(div); }
+      const rem = 42 - (firstDay + daysInMonth); for (let i = 1; i <= rem && rem < 14; i++) { const div = document.createElement('div'); div.className = 'calendar-day other-month'; div.textContent = i; grid.appendChild(div); }
+    }
+    function changeMonth(d) { displayDate.setMonth(displayDate.getMonth() + d); generateCalendar(); }
+    generateCalendar();
+
+    // ===== APPS =====
+    const DEFAULT_APPS = [
+      { name: 'YouTube', icon: 'fab fa-youtube', cls: 'youtube', url: 'https://youtube.com', cat: 'media' },
+      { name: 'Gmail', icon: 'fas fa-envelope', cls: 'gmail', url: 'https://gmail.com', cat: 'google' },
+      { name: 'Drive', icon: 'fab fa-google-drive', cls: 'drive', url: 'https://drive.google.com', cat: 'google' },
+      { name: 'Docs', icon: 'fas fa-file-word', cls: 'docs', url: 'https://docs.google.com', cat: 'google' },
+      { name: 'Sheets', icon: 'fas fa-file-excel', cls: 'sheets', url: 'https://sheets.google.com', cat: 'google' },
+      { name: 'Calendar', icon: 'fas fa-calendar', cls: 'calendar-app', url: 'https://calendar.google.com', cat: 'google' },
+      { name: 'Maps', icon: 'fas fa-map-marker-alt', cls: 'maps', url: 'https://maps.google.com', cat: 'google' },
+      { name: 'Photos', icon: 'fas fa-images', cls: 'photos', url: 'https://photos.google.com', cat: 'google' },
+      { name: 'Keep', icon: 'fas fa-lightbulb', cls: 'keep', url: 'https://keep.google.com', cat: 'google' },
+      { name: 'WhatsApp', icon: 'fab fa-whatsapp', cls: 'whatsapp', url: 'https://web.whatsapp.com', cat: 'social' },
+      { name: 'LinkedIn', icon: 'fab fa-linkedin-in', cls: 'linkedin', url: 'https://linkedin.com', cat: 'social' },
+      { name: 'Twitter', icon: 'fab fa-x-twitter', cls: 'twitter', url: 'https://twitter.com', cat: 'social' },
+      { name: 'Reddit', icon: 'fab fa-reddit-alien', cls: 'reddit', url: 'https://reddit.com', cat: 'social' },
+      { name: 'GitHub', icon: 'fab fa-github', cls: 'github', url: 'https://github.com', cat: 'dev' },
+      { name: 'StackOverflow', icon: 'fab fa-stack-overflow', cls: 'stackoverflow', url: 'https://stackoverflow.com', cat: 'dev' },
+      { name: 'Medium', icon: 'fab fa-medium', cls: 'medium', url: 'https://medium.com', cat: 'dev' },
+      { name: 'ChatGPT', icon: 'fas fa-robot', cls: 'chatgpt', url: 'https://chat.openai.com', cat: 'ai' },
+      { name: 'Claude', icon: 'fas fa-brain', cls: 'claude-ai', url: 'https://claude.ai', cat: 'ai' },
+      { name: 'Gemini', icon: 'fas fa-star', cls: 'gemini', url: 'https://gemini.google.com', cat: 'ai' },
+      { name: 'Perplexity', icon: 'fas fa-circle-question', cls: 'perplexity', url: 'https://perplexity.ai', cat: 'ai' },
+      { name: 'Kimi AI', icon: 'fas fa-moon', cls: 'kimi', url: 'https://kimi.moonshot.cn', cat: 'ai' },
+      { name: 'Canva', icon: 'fas fa-palette', cls: 'canva', url: 'https://canva.com', cat: 'design' },
+      { name: 'Figma', icon: 'fab fa-figma', cls: 'figma', url: 'https://figma.com', cat: 'design' },
+      { name: 'Notion', icon: 'fas fa-sticky-note', cls: 'notion', url: 'https://notion.so', cat: 'work' },
+      { name: 'Spotify', icon: 'fab fa-spotify', cls: 'spotify', url: 'https://open.spotify.com', cat: 'media' },
+      { name: 'Netflix', icon: 'fas fa-play', cls: 'netflix', url: 'https://netflix.com', cat: 'media' },
+      { name: 'Prime', icon: 'fas fa-play-circle', cls: 'prime', url: 'https://primevideo.com', cat: 'media' },
+      { name: 'Amazon', icon: 'fab fa-amazon', cls: 'amazon', url: 'https://amazon.in', cat: 'shop' },
+      { name: 'Flipkart', icon: 'fas fa-shopping-bag', cls: 'flipkart', url: 'https://flipkart.com', cat: 'shop' },
+      { name: 'DuckDuckGo', icon: 'fas fa-shield-alt', cls: 'duckduckgo', url: 'https://duckduckgo.com', cat: 'other' },
+    ];
+    const QUICK_PRESETS = [
+      { name: 'Discord', icon: 'fab fa-discord', url: 'https://discord.com', cat: 'social', color: '#5865f2' },
+      { name: 'Instagram', icon: 'fab fa-instagram', url: 'https://instagram.com', cat: 'social', color: '#e1306c' },
+      { name: 'Telegram', icon: 'fab fa-telegram', url: 'https://web.telegram.org', cat: 'social', color: '#0088cc' },
+      { name: 'VS Code', icon: 'fas fa-code', url: 'https://vscode.dev', cat: 'dev', color: '#007acc' },
+      { name: 'Codepen', icon: 'fab fa-codepen', url: 'https://codepen.io', cat: 'dev', color: '#47cf73' },
+      { name: 'Trello', icon: 'fab fa-trello', url: 'https://trello.com', cat: 'work', color: '#0052cc' },
+      { name: 'Slack', icon: 'fab fa-slack', url: 'https://slack.com', cat: 'work', color: '#4a154b' },
+      { name: 'Zoom', icon: 'fas fa-video', url: 'https://zoom.us', cat: 'work', color: '#2d8cff' },
+      { name: 'Hotstar', icon: 'fas fa-star', url: 'https://hotstar.com', cat: 'media', color: '#1a56db' },
+      { name: 'Zerodha', icon: 'fas fa-chart-line', url: 'https://zerodha.com', cat: 'other', color: '#387ed1' },
+      { name: 'Duolingo', icon: 'fas fa-language', url: 'https://duolingo.com', cat: 'other', color: '#58cc02' },
+    ];
+    const ICON_COLORS = [
+      { label: 'Saffron', value: 'linear-gradient(135deg,#FF6B00,#E85000)' },
+      { label: 'Gold', value: 'linear-gradient(135deg,#FFB800,#FF8C00)' },
+      { label: 'Ocean', value: 'linear-gradient(135deg,#4285f4,#1a73e8)' },
+      { label: 'Forest', value: 'linear-gradient(135deg,#0f9d58,#0b8043)' },
+      { label: 'Purple', value: 'linear-gradient(135deg,#8e44ad,#6c3483)' },
+      { label: 'Rose', value: 'linear-gradient(135deg,#ea4335,#c5221f)' },
+      { label: 'Teal', value: 'linear-gradient(135deg,#00c4cc,#0099a8)' },
+      { label: 'Indigo', value: 'linear-gradient(135deg,#6366f1,#4f46e5)' },
+      { label: 'Slate', value: 'linear-gradient(135deg,#6b7280,#4b5563)' },
+      { label: 'Black', value: 'linear-gradient(135deg,#333,#111)' },
+    ];
+    const CATEGORIES = [
+      { id: 'all', label: '✦ All' }, { id: 'google', label: '🔵 Google' }, { id: 'ai', label: '🤖 AI' },
+      { id: 'social', label: '💬 Social' }, { id: 'dev', label: '💻 Dev' }, { id: 'media', label: '🎵 Media' },
+      { id: 'design', label: '🎨 Design' }, { id: 'shop', label: '🛒 Shop' }, { id: 'work', label: '📋 Work' }, { id: 'other', label: '• Other' },
+    ];
+    let appsData = JSON.parse(localStorage.getItem('lp_apps') || 'null') || [...DEFAULT_APPS];
+    let activeCategory = 'all', dragModeOn = false, selectedColor = ICON_COLORS[0].value, dragSrcIdx = null;
+    function saveApps() { localStorage.setItem('lp_apps', JSON.stringify(appsData)); }
+    function generateFilterTags() {
+      const c = document.getElementById('lp-filter-tags'); c.innerHTML = '';
+      CATEGORIES.forEach(cat => { const btn = document.createElement('button'); btn.className = 'filter-tag' + (cat.id === 'all' ? ' active' : ''); btn.textContent = cat.label; btn.dataset.cat = cat.id; btn.onclick = function () { activeCategory = cat.id; document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active')); this.classList.add('active'); renderApps(); }; c.appendChild(btn); });
+    }
+    function renderApps() {
+      const grid = document.getElementById('apps-grid'); grid.innerHTML = '';
+      const query = document.getElementById('lp-search').value.toLowerCase().trim();
+      let visible = 0;
+      appsData.forEach((app, idx) => {
+        if (!app.name.toLowerCase().includes(query)) return;
+        if (activeCategory !== 'all' && app.cat !== activeCategory) return;
+        visible++;
+        const a = document.createElement('a'); a.className = 'app-item'; a.href = app.url; a.target = '_blank'; a.dataset.idx = idx;
+        const isEmoji = app.icon && !app.icon.includes(' ') && app.icon.length <= 4;
+        const iconInner = isEmoji ? `<span style="font-size:1.7rem">${app.icon}</span>` : `<i class="${app.icon || 'fas fa-globe'}"></i>`;
+        const iconStyle = app.customColor ? `style="background:${app.customColor}"` : '';
+        a.innerHTML = `<div class="pos-badge">${visible}</div><button class="remove-btn" title="Remove"><i class="fas fa-times"></i></button><div class="app-icon ${app.cls || 'custom-app'}" ${iconStyle}>${iconInner}</div><span class="app-name">${app.name}</span>`;
+        a.querySelector('.remove-btn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (confirm(`Remove "${app.name}"?`)) { appsData.splice(idx, 1); saveApps(); renderApps(); showToast(`✓ ${app.name} removed`); } });
+        a.draggable = true;
+        a.addEventListener('dragstart', e => { if (!dragModeOn) { e.preventDefault(); return; } dragSrcIdx = idx; a.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+        a.addEventListener('dragend', () => { a.classList.remove('dragging'); document.querySelectorAll('.app-item').forEach(el => el.classList.remove('drag-over')); });
+        a.addEventListener('dragover', e => { if (!dragModeOn) return; e.preventDefault(); document.querySelectorAll('.app-item').forEach(el => el.classList.remove('drag-over')); a.classList.add('drag-over'); });
+        a.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); if (!dragModeOn || dragSrcIdx === null) return; const dest = parseInt(a.dataset.idx); if (dragSrcIdx === dest) return; const moved = appsData.splice(dragSrcIdx, 1)[0]; appsData.splice(dest, 0, moved); saveApps(); renderApps(); showToast('✓ Reordered'); });
+        a.addEventListener('click', e => { if (dragModeOn) e.preventDefault(); });
+        grid.appendChild(a);
+      });
+      document.getElementById('no-apps-msg').style.display = visible === 0 ? 'block' : 'none';
+    }
+    function filterApps() { renderApps(); }
+    function toggleDragMode() {
+      dragModeOn = !dragModeOn; document.body.classList.toggle('drag-mode', dragModeOn);
+      const btn = document.getElementById('drag-mode-btn'), hint = document.getElementById('drag-hint');
+      if (dragModeOn) { btn.classList.add('active'); btn.innerHTML = '<i class="fas fa-check"></i> Done'; hint.classList.add('visible'); showToast('✦ Drag mode ON'); }
+      else { btn.classList.remove('active'); btn.innerHTML = '<i class="fas fa-arrows-up-down-left-right"></i> Reorder'; hint.classList.remove('visible'); showToast('✓ Order saved!'); }
+      renderApps();
+    }
+    function buildColorOptions() {
+      const c = document.getElementById('color-options'); c.innerHTML = '';
+      ICON_COLORS.forEach((col, i) => { const d = document.createElement('div'); d.className = 'color-dot' + (i === 0 ? ' selected' : ''); d.style.background = col.value; d.title = col.label; d.onclick = function () { document.querySelectorAll('.color-dot').forEach(x => x.classList.remove('selected')); this.classList.add('selected'); selectedColor = col.value; document.getElementById('icon-preview-box').style.background = selectedColor; }; c.appendChild(d); });
+      selectedColor = ICON_COLORS[0].value; document.getElementById('icon-preview-box').style.background = selectedColor;
+    }
+    function buildPresets() {
+      const c = document.getElementById('presets-row'); c.innerHTML = '';
+      QUICK_PRESETS.forEach(p => { const btn = document.createElement('button'); btn.className = 'preset-chip'; btn.textContent = p.name; btn.onclick = function () { document.getElementById('add-name').value = p.name; document.getElementById('add-url').value = p.url; document.getElementById('add-icon').value = p.icon; document.getElementById('add-cat').value = p.cat; if (p.color) { selectedColor = `linear-gradient(135deg,${p.color},${p.color})`; document.getElementById('icon-preview-box').style.background = selectedColor; } updateIconPreview(); document.querySelectorAll('.preset-chip').forEach(x => x.style.borderColor = ''); btn.style.borderColor = 'var(--saffron)'; }; c.appendChild(btn); });
+    }
+    function updateIconPreview() { const icon = document.getElementById('add-icon').value.trim(); const box = document.getElementById('icon-preview-box'); box.style.background = selectedColor; if (icon && !icon.includes(' ') && icon.length <= 4) { box.innerHTML = `<span style="font-size:1.7rem">${icon}</span>`; } else if (icon) { box.innerHTML = `<i class="${icon}" style="color:white;font-size:1.5rem"></i>`; } else { box.innerHTML = '?'; } }
+    function openModal() { buildColorOptions(); buildPresets(); document.getElementById('add-name').value = ''; document.getElementById('add-url').value = ''; document.getElementById('add-icon').value = ''; document.getElementById('add-cat').value = 'other'; document.getElementById('icon-preview-box').innerHTML = '?'; document.getElementById('modal-overlay').classList.add('open'); document.getElementById('add-name').focus(); }
+    function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+    function handleOverlayClick(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+    document.getElementById('add-icon').addEventListener('input', updateIconPreview);
+    function addCustomApp() {
+      const name = document.getElementById('add-name').value.trim(); const url = document.getElementById('add-url').value.trim(); const icon = document.getElementById('add-icon').value.trim() || 'fas fa-globe'; const cat = document.getElementById('add-cat').value;
+      if (!name) { document.getElementById('add-name').focus(); showToast('⚠ Enter an app name'); return; }
+      let finalUrl = url || '#'; if (finalUrl !== '#' && !finalUrl.startsWith('http')) finalUrl = 'https://' + finalUrl;
+      appsData.unshift({ name, icon, cls: 'custom-app', url: finalUrl, cat, customColor: selectedColor, custom: true }); saveApps(); renderApps(); closeModal(); showToast(`✦ ${name} added!`);
+    }
+    generateFilterTags(); buildColorOptions(); renderApps();
+
+    // ===== SEARCH =====
+    let searchEngine = 'google';
+    const engines = { google: 'https://www.google.com/search?q=', bing: 'https://www.bing.com/search?q=', ddg: 'https://duckduckgo.com/?q=' };
+    function setEngine(e) { searchEngine = e; document.querySelectorAll('.engine-btn').forEach(b => b.classList.remove('active')); document.getElementById('btn-' + e).classList.add('active'); }
+    const searchInput = document.getElementById('search-input'), suggestionsEl = document.getElementById('search-suggestions');
+    const quickSuggs = ['hare krishna', 'mahadev status', 'shiva mantra', 'om namah shivaya', 'kedarnath', 'somnath temple', 'mahadev wallpaper'];
+    searchInput.addEventListener('input', function () { const v = this.value.trim(); if (!v) { suggestionsEl.style.display = 'none'; return; } const f = quickSuggs.filter(s => s.includes(v.toLowerCase())); suggestionsEl.innerHTML = f.length ? f.map(s => `<div class="suggestion-item" onclick="doSearch('${s}')"><i class="fas fa-search"></i>${s}</div>`).join('') : `<div class="suggestion-item" onclick="doSearch('${v}')"><i class="fas fa-arrow-right"></i>Search: ${v}</div>`; suggestionsEl.style.display = 'block'; });
+    searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(searchInput.value.trim()); });
+    function doSearch(q) { if (!q) return; suggestionsEl.style.display = 'none'; searchInput.value = q; if (q.startsWith('http')) { window.location.href = q; return; } window.open(engines[searchEngine] + encodeURIComponent(q), '_blank'); }
+    document.addEventListener('click', e => { if (!e.target.closest('.search-wrapper')) suggestionsEl.style.display = 'none'; });
+
+    // ===== POMODORO =====
+    let pomoMinutes = 25, pomoTotal = 25 * 60, pomoRemaining = 25 * 60, pomoRunning = false, pomoInterval = null, pomoCurrent = 'FOCUS';
+    function setPomoMode(mins, label, e) { resetPomo(); pomoMinutes = mins; pomoTotal = mins * 60; pomoRemaining = pomoTotal; pomoCurrent = label; updatePomoDisplay(); document.querySelectorAll('.pomo-mode').forEach(b => b.classList.remove('active')); if (e) e.target.classList.add('active'); document.getElementById('pomo-label').textContent = label; }
+    function togglePomo() { if (pomoRunning) { clearInterval(pomoInterval); pomoRunning = false; document.getElementById('pomo-play-icon').className = 'fas fa-play'; document.getElementById('pomo-btn-text').textContent = 'Resume'; } else { pomoRunning = true; document.getElementById('pomo-play-icon').className = 'fas fa-pause'; document.getElementById('pomo-btn-text').textContent = 'Pause'; pomoInterval = setInterval(() => { if (pomoRemaining <= 0) { clearInterval(pomoInterval); pomoRunning = false; document.getElementById('pomo-label').textContent = '🔔 ' + pomoCurrent + ' COMPLETE!'; document.getElementById('pomo-play-icon').className = 'fas fa-play'; document.getElementById('pomo-btn-text').textContent = 'Start'; return; } pomoRemaining--; updatePomoDisplay(); }, 1000); } }
+    function resetPomo() { clearInterval(pomoInterval); pomoRunning = false; pomoRemaining = pomoTotal; updatePomoDisplay(); document.getElementById('pomo-play-icon').className = 'fas fa-play'; document.getElementById('pomo-btn-text').textContent = 'Start'; document.getElementById('pomo-label').textContent = 'READY TO FOCUS'; }
+    function updatePomoDisplay() { const m = Math.floor(pomoRemaining / 60), s = pomoRemaining % 60; document.getElementById('pomo-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; document.getElementById('pomo-bar').style.width = (pomoRemaining / pomoTotal * 100) + '%'; }
+
+    // ===== NOTES =====
+    const notesArea = document.getElementById('notes-area'), saveStatus = document.getElementById('save-status');
+    let saveTimeout; const saved = localStorage.getItem('shiva_dashboard_notes'); if (saved) notesArea.value = saved;
+    notesArea.addEventListener('input', function () { saveStatus.textContent = '✏️ Saving...'; clearTimeout(saveTimeout); saveTimeout = setTimeout(() => { localStorage.setItem('shiva_dashboard_notes', this.value); saveStatus.textContent = '✓ Saved'; saveStatus.style.color = '#10b981'; setTimeout(() => saveStatus.style.color = '', 1500); }, 1000); });
+    function clearNotes() { if (confirm('🕉️ Clear all notes?')) { notesArea.value = ''; localStorage.removeItem('shiva_dashboard_notes'); saveStatus.textContent = 'Cleared'; } }
+    function downloadNotes() { const text = notesArea.value; if (!text.trim()) { alert('No notes!'); return; } const blob = new Blob([text], { type: 'text/plain' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `divine-notes-${new Date().toISOString().split('T')[0]}.txt`; a.click(); URL.revokeObjectURL(url); }
+
+    // ===== KEYBOARD =====
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== notesArea && document.activeElement !== document.getElementById('lp-search')) { e.preventDefault(); searchInput.focus(); }
+      if (e.key === 'Escape') { closeModal(); closeGModal(); searchInput.value = ''; suggestionsEl.style.display = 'none'; }
+    });
+  </script>
+</body>
+
+</html>
